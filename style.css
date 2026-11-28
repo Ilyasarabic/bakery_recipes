@@ -145,3 +145,21 @@ body.tab-rec .bar { display: none; }
 
 button:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Выпадающий список продуктов */
+.picker-label { display: block; margin: 4px 4px 6px; font-size: 14px; color: var(--muted); }
+.picker { position: relative; }
+.picker::after {
+  content: ""; position: absolute; right: 20px; top: 50%; width: 9px; height: 9px;
+  border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent);
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+#product {
+  width: 100%; height: 58px; padding: 0 48px 0 16px;
+  appearance: none; -webkit-appearance: none;
+  background: var(--surface); color: var(--ink);
+  border: 2px solid var(--accent); border-radius: 16px;
+  font: inherit; font-size: 17px; font-weight: 600; cursor: pointer;
+  text-overflow: ellipsis;
+}
+#product:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

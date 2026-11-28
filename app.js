@@ -62,17 +62,12 @@
 
   // ---------- отрисовка ----------
   function renderList() {
-    const box = $('#list');
-    box.innerHTML = '';
-    RECIPES.forEach(r => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'prod' + (r.name === state.active ? ' on' : '');
-      b.innerHTML = `<span>${esc(r.name)}</span>`;
-      b.addEventListener('click', () => { state.active = r.name; save(); renderList(); renderResult(); syncBar(true); });
-      box.appendChild(b);
-    });
+    $('#product').innerHTML = RECIPES.map(r =>
+      `<option value="${esc(r.name)}"${r.name === state.active ? ' selected' : ''}>${esc(r.name)}</option>`).join('');
   }
+  $('#product').addEventListener('change', e => {
+    state.active = e.target.value; save(); renderResult(); syncBar(true);
+  });
 
   function renderResult() {
     const box = $('#result');
@@ -119,7 +114,7 @@
   function setQty(n) {
     if (!state.active) return;
     state.qty[state.active] = Math.max(0, Math.min(99999, n || 0));
-    save(); renderList(); renderResult();
+    save(); renderResult();
   }
   $('#qty').addEventListener('input', e => {
     const n = parseInt(e.target.value.replace(/\D/g, ''), 10);

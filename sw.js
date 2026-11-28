@@ -1,5 +1,5 @@
 // Меняйте номер версии, если хотите принудительно обновить кэш у всех
-const VERSION = 'gramcalc-v4';
+const VERSION = 'gramcalc-v5';
 const FILES = [
   './', './index.html', './style.css', './app.js', './recipes.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png',

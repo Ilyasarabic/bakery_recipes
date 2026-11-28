@@ -15,7 +15,10 @@
 </head>
 <body class="tab-calc">
   <header class="top">
-    <h1>Граммовки</h1>
+    <div class="toprow">
+      <h1>Граммовки</h1>
+      <button type="button" class="ghost" id="openEdit" aria-label="Редактор ассортимента">⋯</button>
+    </div>
     <nav class="tabs" role="tablist">
       <button type="button" role="tab" id="tab-calc" aria-selected="true">Расчёт</button>
       <button type="button" role="tab" id="tab-rec" aria-selected="false">Рецептуры</button>
@@ -33,7 +36,7 @@
 
     <section id="view-rec" hidden>
       <div id="recipes"></div>
-      <p class="hint">Чтобы добавить продукт или рецептуру, откройте файл <b>recipes.js</b> и впишите её под последним продуктом. Там есть готовый образец.</p>
+      <p class="hint">Добавлять и править продукты и рецептуры можно в редакторе: едва заметная кнопка «⋯» в правом верхнем углу.</p>
     </section>
   </main>
 
@@ -44,6 +47,23 @@
       <input id="qty" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" autocomplete="off" aria-label="Количество штук">
       <span class="unit">шт.</span>
       <button type="button" class="step" id="plus" aria-label="Больше">+</button>
+    </div>
+  </div>
+
+  <div class="editor" id="editor" hidden role="dialog" aria-label="Редактор ассортимента">
+    <div class="ed-top">
+      <h2>Редактор</h2>
+      <button type="button" class="ed-done" id="edDone">Готово</button>
+    </div>
+    <div class="ed-wrap">
+      <button type="button" class="ed-addp" id="edAdd">+ Новый продукт</button>
+      <div id="editBody"></div>
+      <div class="ed-tools">
+        <button type="button" class="ed-tool" id="edCopy">Скопировать все данные</button>
+        <button type="button" class="ed-tool" id="edPaste">Загрузить скопированные данные</button>
+        <button type="button" class="ed-tool danger" id="edReset">Вернуть рецептуры из файла recipes.js</button>
+        <p class="hint">Изменения сохраняются сами, но только в этом телефоне. Чтобы перенести их на другой телефон, скопируйте данные здесь и загрузите там.</p>
+      </div>
     </div>
   </div>
 

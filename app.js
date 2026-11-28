@@ -46,6 +46,7 @@
     const map = new Map();
     const items = [];
     RECIPES.forEach(r => {
+      if (r.name !== state.active) return;
       const q = state.qty[r.name] || 0;
       if (q <= 0) return;
       items.push({ name: r.name, q });
@@ -67,9 +68,8 @@
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'prod' + (r.name === state.active ? ' on' : '');
-      const q = state.qty[r.name] || 0;
-      b.innerHTML = `<span>${esc(r.name)}</span>` + (q > 0 ? `<span class="pq">${fmt(q)} шт.</span>` : '');
-      b.addEventListener('click', () => { state.active = r.name; save(); renderList(); syncBar(true); });
+      b.innerHTML = `<span>${esc(r.name)}</span>`;
+      b.addEventListener('click', () => { state.active = r.name; save(); renderList(); renderResult(); syncBar(true); });
       box.appendChild(b);
     });
   }
@@ -78,25 +78,20 @@
     const box = $('#result');
     const { items, rows } = calc();
     if (!items.length) {
-      box.innerHTML = '<p class="empty">Выберите продукт в списке и введите количество внизу. Здесь появится сколько чего нужно взять.</p>';
+      box.innerHTML = '<p class="empty">Выберите продукт в списке и введите количество внизу. Здесь появится, сколько чего нужно взять для этого продукта.</p>';
       return;
     }
     const total = doughMass(rows);
     box.innerHTML = `
       <div class="sheet">
-        <div class="sheet-head"><h2>Нужно взять</h2><button type="button" class="link" id="reset">Сбросить всё</button></div>
-        <div class="chips">${items.map(i =>
-          `<button type="button" class="chip" data-name="${esc(i.name)}" aria-label="Убрать ${esc(i.name)}">${esc(i.name)} <b>× ${fmt(i.q)}</b><i>×</i></button>`).join('')}</div>
+        <div class="sheet-head"><h2>${esc(items[0].name)} × ${fmt(items[0].q)} шт.</h2><button type="button" class="link" id="reset">Сбросить</button></div>
         <ul class="rows">
           ${rows.map(r => `<li><span class="n">${esc(r.name)}</span><span class="lead"></span><span class="a">${amountText(r.v, r.u)}</span></li>`).join('')}
           <li class="total"><span class="n">Общая масса теста</span><span class="lead"></span><span class="a">${amountText(total, 'г')}</span></li>
         </ul>
         <button type="button" class="copy" id="copy">Скопировать список</button>
       </div>`;
-    box.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
-      state.qty[c.dataset.name] = 0; save(); renderAll(false);
-    }));
-    $('#reset').addEventListener('click', () => { state.qty = {}; save(); renderAll(true); });
+    $('#reset').addEventListener('click', () => { state.qty[state.active] = 0; save(); renderAll(); });
     $('#copy').addEventListener('click', copyList);
   }
 
@@ -118,7 +113,7 @@
     if (focus) { inp.focus(); inp.select(); }
   }
 
-  function renderAll(focus) { renderList(); renderResult(); syncBar(false); }
+  function renderAll() { renderList(); renderResult(); syncBar(false); }
 
   // ---------- ввод количества ----------
   function setQty(n) {

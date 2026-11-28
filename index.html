@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Граммовки</title>
+  <meta name="theme-color" content="#0E6B5B">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Граммовки">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="tab-calc">
+  <header class="top">
+    <h1>Граммовки</h1>
+    <nav class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-calc" aria-selected="true">Расчёт</button>
+      <button type="button" role="tab" id="tab-rec" aria-selected="false">Рецептуры</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-calc">
+      <div id="list" class="list" aria-label="Ассортимент"></div>
+      <div id="result"></div>
+    </section>
+
+    <section id="view-rec" hidden>
+      <div id="recipes"></div>
+      <p class="hint">Чтобы добавить продукт или рецептуру, откройте файл <b>recipes.js</b> и впишите её под последним продуктом. Там есть готовый образец.</p>
+    </section>
+  </main>
+
+  <div class="bar" id="bar">
+    <div class="bar-name" id="barName">Выберите продукт</div>
+    <div class="bar-row">
+      <button type="button" class="step" id="minus" aria-label="Меньше">−</button>
+      <input id="qty" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0" autocomplete="off" aria-label="Количество штук">
+      <span class="unit">шт.</span>
+      <button type="button" class="step" id="plus" aria-label="Больше">+</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

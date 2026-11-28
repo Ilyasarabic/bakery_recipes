@@ -17,8 +17,8 @@
   };
 
   // ---------- числа и единицы ----------
-  const nf = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
-  const fmt = n => nf.format(Math.round(n * 100) / 100);
+  const nf = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 3 });
+  const fmt = n => nf.format(Math.round(n * 1000) / 1000);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function normUnit(u) {
@@ -34,8 +34,8 @@
     return { v: ing.amount, u };
   }
   function amountText(v, u) {
-    if (u === 'г' && v >= 1000)  return fmt(v / 1000) + ' кг';
-    if (u === 'мл' && v >= 1000) return fmt(v / 1000) + ' л';
+    // всё сыпучее показываем в граммах, жидкости в литрах
+    if (u === 'мл') return fmt(v / 1000) + ' л';
     return fmt(v) + ' ' + u;
   }
   // масса теста: вода считается как 1 мл = 1 г
